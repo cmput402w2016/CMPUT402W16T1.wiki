@@ -1,1 +1,1 @@
-TODO: Release Planning (GANTT chart?)
+Gantt chart can be viewed [in an HTML file here](http://htmlpreview.github.io/?https://github.com/cmput402w2016/CMPUT402W16T1/blob/master/wiki_static/Gantt.html). Github prevents large chunks of embedded HTML in the wiki. You can also download the [.planner file](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/master/wiki_static/Gantt.planner) and open it with [Planner](https://wiki.gnome.org/action/show/Apps/Planner?action=show&redirect=Planner).
