@@ -31,7 +31,7 @@ Total mark: 20.5/30 (68%)
 Very well detailed plan with specification of all tasks divided into phases of a WBS.
 In the tasks section, you have not stated the % of completion for the tasks that are considered finished and dated between Feb2-11. If the tasks have been rescheduled or have changed update the chart. And remember to track the progress of activities.
  
-Tool use of Git/Wiki/Issues (5)
+## Tool use of Git/Wiki/Issues (5)
 
 * Good use of Wiki and Git
  
