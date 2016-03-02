@@ -13,5 +13,5 @@
 
 * **Tag**: All types of data element (nodes, ways and relations) can have tags. Tags describe the meaning of the particular element to which they are attached.
   * A tag consists of two free format text fields; a 'key' and a 'value'. Each of these are Unicode strings of up to 255 characters. For example, highway=residential defines the way as a road whose main function is to give access to people's homes.
-  * There is no fixed dictionary of tags, but there are many conventions documented on this wiki (starting with the Map Features page). Tag usage can be measured with the Taginfo application. If there is more than one way to tag a given feature, it's probably best to use the most common approach.
+  * There is no fixed dictionary of tags, but there are many conventions documented on this wiki (starting with the [Map Features](http://wiki.openstreetmap.org/wiki/Map_Features) page). Tag usage can be measured with the Taginfo application. If there is more than one way to tag a given feature, it's probably best to use the most common approach.
   * url: [OpenStreetMap Tag](http://wiki.openstreetmap.org/wiki/Tag)
