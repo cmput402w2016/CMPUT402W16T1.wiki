@@ -1,6 +1,31 @@
-# UML Class Diagram
-![UML Class Diagram](https://github.com/cmput402w2016/CMPUT402W16T1/blob/master/wiki_static/CMPUT402w2016T1_OOAD.png)
+# HBase Table Schema
 
-All traffic and traffic related values will be represented as tags within their respective node or way. This means traffic values can be any unicode value! The discretion is left to the team coding the pathing algorithm.
-* [XML](https://github.com/cmput402w2016/CMPUT402W16T1/blob/master/wiki_static/CMPUT402w2016T1_OOAD.xml)
-  * XML may be edited using [draw.io](https://www.draw.io/)
+## node
+* Row Key: `geohash` (12 characters of precision)
+* Column Family: data
+  * K: lat
+    * V: `lat`
+  * K: lon
+    * V: `lon`
+  * K: osm_id
+    * V: `osm_id`
+
+## way
+* Row Key: `osm_id`
+* Column Family: nd
+  * K: `indicies`
+    * V: `geohash`
+* Column Family: tag
+  * K: `key`
+    * V: `val`
+
+## traffic
+* Row Key: `geohash`_`geohash` (A to B between different nodes. Same node will use the same geohash twice)
+* Column Family: data
+  * K: `key`_`datetime`
+    * V: `val` (Integer)
+
+Keys can include:
+* count
+* velocity
+* obstruction
