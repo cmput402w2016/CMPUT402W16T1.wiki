@@ -1,24 +1,18 @@
 [User Stories](#US) | [Use Cases](#UC)
 
 # <a name="US">User Stories</a>
-1. As a developer, I want to find nodes closest to a certain lat and lon or by ID.
-2. As a developer, I want to find ways closest to a certain lat and lon or by node ID(s).
-3. As a developer, I want to set the current level of traffic for a specified node.
-4. As a developer, I want to set the current level of traffic for a specified way.
-5. As a developer, I want to get the current level of traffic for a specified node.
-6. As a developer, I want to get the current level of traffic for a specified way.
-7. As a developer, I want to delete the current level of traffic for a specified node.
-8. As a developer, I want to delete the current level of traffic for a specified way.
+1. As a developer, I want a way to store a traffic incident
+2. As a developer, I want a way to find the nearest traffic incident to a specific location
+3. As a developer, I want a way to store traffic information near a specific location
+4. As a developer, I want a way to retrieve historical traffic near a specific location
+5. As a developer, I want a way to simulate a traffic sensor
 
 # <a name="UC">Use Cases</a>
-* [Use Case 1: get_node](#UC1)
-* [Use Case 2: get_way](#UC2)
-* [Use Case 3: add_node_tag](#UC3)
-* [Use Case 4: edit_node_tag](#UC4)
-* [Use Case 5: delete_node_tag](#UC5)
-* [Use Case 6: add_way_tag](#UC6)
-* [Use Case 7: edit_way_tag](#UC7)
-* [Use Case 8: delete_way_tag](#UC8)
+* [Use Case #1: Find Node](#UC1)
+* [Use Case #2: Find Incidents](#UC2)
+* [Use Case #3: Add Incident](#UC3)
+* [Use Case #4: Find Traffic Data](#UC4)
+* [[[ TODO: Additional Requirements ]]]
 
 ## <a name="UC1">Use Case 1: get_node</a>
 * Actors: Developer
