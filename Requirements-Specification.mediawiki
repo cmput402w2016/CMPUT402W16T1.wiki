@@ -1,0 +1,159 @@
+= User Stories =
+* '''US1:''' As a developer, I want a way to store traffic incidents near a specific location
+* '''US2:''' As a developer, I want a way to retrieve traffic incidents near a specific location over a specified period of time
+* '''US3:''' As a developer, I want a way to store traffic information near a specific location
+* '''US4:''' As a developer, I want a way to retrieve traffic information near a specific location over a specified period of time
+* '''US5:''' As a developer, I want a way to perform statistical analysis on traffic information near a specific location over a specified period of time
+* '''US6:''' As a developer, I want a way to simulate a traffic sensor
+
+= Use Cases =
+== UC1: Get Node ==
+{|
+|-
+!align="left" | User Stories
+| None
+|-
+!align="left" | Participating Actors
+| Developer
+|-
+!align="left" | Goal
+| Retrieve the closest node based on location (coordinates or Geohash) or OSM ID
+|-
+!align="left" | Triggers
+| Developer sends a request to the [[Mockups-and-Storyboard#get_node|Get Node API]]
+|-
+!align="left" | Preconditions
+| # Get Node API Server is running
+# Developer has a location or OSM ID to query with
+|-
+!align="left" | Postconditions
+| # Developer receives information about the closest node to given location in a JSON object
+|-
+!align="left" | Basic Flow
+|# Developer sends a properly formatted request to the Get Node API
+# Server finds the node matching the query
+# Server encodes the node information as a JSON object and returns it with a HTTP 200 response code
+|-
+!align="left" | Exceptions
+| <strong>E1.1</strong>: Malformed Query
+{|
+! Exception Flow
+| # Developer requests a node, but the query is not conformant to the API specifications
+# Server returns error message and a HTTP 400 response code
+|}
+<strong>E1.2</strong>: OSM ID Not found
+{|
+! Exception Flow
+| # Developer requests a node by OSM ID
+# Server does not find a matching node
+# Server returns error message and a HTTP 404 response code
+|}
+|-
+!align="left" | Tests
+| <strong>T1.1</strong>: OSM ID Node Search
+{|
+! Test Flow
+| # Query for a known Node in the database by OSM ID
+# Verify that the response received is HTTP 200 and the node information is correct
+|}
+|}
+
+== UC2: Get Traffic/Incident Data ==
+{|
+|-
+!align="left" | User Stories
+| US2, US4
+|-
+!align="left" | Participating Actors
+| Developer
+|-
+!align="left" | Goal
+| Developer can receive traffic incident data between two nodes
+|-
+!align="left" | Triggers
+| Developer sends a request to the [[Mockups-and-Storyboard#get_traffic|Get Traffic API]]
+|-
+!align="left" | Preconditions
+| # Get Traffic API Server is running
+# Developer has two locations or OSM IDs to query with
+|-
+!align="left" | Postconditions
+| # Developer receives information corresponding to the query request
+|-
+!align="left" | Basic Flow
+|# Developer sends a properly formatted request to the Get Traffic API
+# Server finds the traffic data matching the query
+# Server encodes the traffic data information as a JSON object and returns it with a HTTP 200 response code
+|-
+!align="left" | Exceptions
+| <strong>E2.1</strong>: Malformed Query
+{|
+! Exception Flow
+| # Developer requests traffic between two nodes, but the query is not conformant to the API specifications
+# Server returns error message and a HTTP 400 response code
+|}
+<strong>E2.2</strong>: OSM ID Not found
+{|
+! Exception Flow
+| # Developer requests traffic between two nodes by OSM ID
+# Server does not find a matching node for one or both OSM IDs
+# Server returns an error message and a HTTP 404 response code
+|}
+|-
+!align="left" | Tests
+| <strong>T1.1</strong>: OSM ID Traffic Search
+{|
+! Test Flow
+| # Query for a known piece of traffic information in the database between two nodes by OSM ID
+# Verify that the response received is HTTP 200 and the traffic information is correct
+|}
+|}
+
+== UC3: Get Traffic Statistical Data ==
+{|
+|-
+!align="left" | User Stories
+| US6
+|-
+!align="left" | Participating Actors
+| Developer
+|-
+!align="left" | Goal
+| Developer can receive statistical information about traffic data between two nodes
+|-
+!align="left" | Triggers
+| Developer sends a request to the [[Mockups-and-Storyboard#get_traffic|Get Traffic API]]
+|-
+!align="left" | Preconditions
+| # Get Traffic API Server is running
+# Developer has two locations or OSM IDs to query with
+|-
+!align="left" | Postconditions
+| # Developer receives statistical information corresponding to the query request
+|-
+!align="left" | Basic Flow
+|# Developer sends a properly formatted request to the Get Traffic API
+# Server finds the traffic data matching the query
+# Server encodes the statistical information as a JSON object and returns it with a HTTP 200 response code
+|-
+!align="left" | Exceptions
+| <strong>E3.1</strong>: Malformed Query
+{|
+! Exception Flow
+| # Developer requests statistical data between two nodes, but the query is not conformant to the API specifications
+# Server returns error message and a HTTP 400 response code
+|}
+|-
+!align="left" | Tests
+| <strong>T3.1</strong>: OSM ID Traffic Search
+{|
+! Test Flow
+| # Query for a known piece of statistical information in the database between two nodes by OSM ID
+# Verify that the response received is HTTP 200 and the statistical information is correct
+|}
+|}
+
+== UC4: Post Traffic/Incident Information ==
+
+
+== UC5: Simulate Traffic Sensor ==
