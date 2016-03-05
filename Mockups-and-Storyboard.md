@@ -1,7 +1,7 @@
 The API is planned to be accessible as a [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) service. Wikipedia has an [example](https://en.wikipedia.org/wiki/Representational_state_transfer#Example) of what a RESTful interface looks like in general.
 
 # Sample REST API Calls
-## <a name="get_node">Get Node</a> ([UC1](https://github.com/cmput402w2016/CMPUT402W16T1/wiki/Requirements-Specification#use-case-1-get_node))
+## <a name="get_node">Get Node</a>
 ### By Open Street Map ID
 
 **Request**
@@ -69,7 +69,9 @@ Response (200):
       "lon": -114.5106419
     }
 
-## <a name="post_traffic">Post Traffic</a> ([UC#](#))
+## <a name="get_traffic">Get Traffic</a>
+
+## <a name="post_traffic">Post Traffic</a>
 
 "Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field, while another developer could store an integer of the count of cars in the past hour in the `value` field.
 
