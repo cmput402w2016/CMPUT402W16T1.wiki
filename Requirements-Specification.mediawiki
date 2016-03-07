@@ -201,3 +201,34 @@
 |}
 
 == UC5: Simulate Traffic Sensor ==
+{|
+|-
+!align="left" | User Stories
+| US6
+|-
+!align="left" | Participating Actors
+| Developer
+|-
+!align="left" | Goal
+| Start a continuous stream of sample traffic data in to the database to simulate a traffic sensor 
+|-
+!align="left" | Triggers
+| Developer starts the traffic simulation program
+|-
+!align="left" | Preconditions
+| # Developer is running application from a connected Hadoop node
+|-
+!align="left" | Postconditions
+| # Traffic sensor simulation is continuously updating database with sample data
+|-
+!align="left" | Basic Flow
+|# Developer starts traffic sensor program with specified sample nodes
+# Program starts sending sample data at a pre-determined rate
+# Program continues until it is stopped manually
+|-
+!align="left" | Exceptions
+| None
+|-
+!align="left" | Tests
+| None
+|}
