@@ -1,0 +1,33 @@
+<!-- Hide the table of contents -->
+__NOTOC__
+
+== Acronyms ==
+{|
+!align="left" | OSM
+| [http://www.openstreetmap.org OpenStreetMap], where our Node and Way data originate from
+|-
+|}
+
+== Application ==
+{|
+|-
+!align="left" | Geohash
+| A technical method to store a location with increasing precision as the length of the string increases.<br>
+More information can be found via. the [https://en.wikipedia.org/wiki/Geohash Wikipedia article on Geohash].
+|-
+!align="left" | Incident
+| An abstraction in the database to store traffic 'incidents'. One example of an incident could be a single instance of crime, or a traffic accident.
+|-
+!align="left" | Node
+| A specific point on earth with attributes including, but not limited to, its location (latitude and longitude). It is essentially the same as the [http://wiki.openstreetmap.org/wiki/Node OSM Definition of 'Node']
+|-
+!align="left" | Sensor
+| A device that measures traffic data and transmits it to our service
+|-
+!align="left" | Traffic
+| An abstraction in the database to store counts of traffic over a period of time
+|-
+!align="left" | Way
+| An ordered collection of Nodes, representing paths such as walkways and roads. It is essentially the same as the [http://wiki.openstreetmap.org/wiki/Way OSM Definition of 'Way']
+|-
+|}
