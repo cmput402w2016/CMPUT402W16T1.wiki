@@ -155,5 +155,49 @@
 
 == UC4: Post Traffic/Incident Information ==
 
+{|
+|-
+!align="left" | User Stories
+| US1, US4
+|-
+!align="left" | Participating Actors
+| Developer
+|-
+!align="left" | Goal
+| Developer can store information about traffic between two nodes and at a single node
+|-
+!align="left" | Triggers
+| Developer sends a request to the [[Mockups-and-Storyboard#post_traffic|Post Traffic API]]
+|-
+!align="left" | Preconditions
+| # Get Traffic API Server is running
+# Developer has two locations or OSM IDs or geohashes to query with
+# Developer has the traffic key and corresponding value
+# Developer has the epoch time stamp of the traffic information, or the current timestamp is used
+|-
+!align="left" | Postconditions
+| # Developer receives stores information corresponding to the query request
+|-
+!align="left" | Basic Flow
+|# Developer sends a properly formatted request to the Post Traffic API
+# Server saves the traffic data matching the query into HBase
+# Server returns it with a HTTP 200 response code for successful storage
+|-
+!align="left" | Exceptions
+| <strong>E3.1</strong>: Malformed Query
+{|
+! Exception Flow
+| # Developer attempted to store traffic information, but the query is not conformant to the API specifications
+# Server returns error message and a HTTP 400 response code
+|}
+|-
+!align="left" | Tests
+| <strong>T3.1</strong>: OSM ID Traffic Store
+{|
+! Test Flow
+| # Store a known piece of traffic information in the database between two nodes by geohash
+# Verify that the response received is HTTP 200 and the statistical information is correct
+|}
+|}
 
 == UC5: Simulate Traffic Sensor ==
