@@ -99,7 +99,7 @@ Response (200):
         "value" : <TRAFFIC VALUE>
       }
 
-The `from` and `to` are a longitude and latitude pair. They should be specified as close as possible to Nodes represented by Nodes gathered from OSM, as the closest nodes matching the request will be used.
+The `from` and `to` are a longitude and latitude pair. They should be specified as close as possible to Nodes represented by Nodes gathered from OSM, as the segment that closet matches the request will be used.
 
 **Sample:**
 
