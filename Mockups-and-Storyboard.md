@@ -2,6 +2,9 @@ The API is planned to be accessible as a [RESTful](https://en.wikipedia.org/wiki
 
 # Sample REST API Calls
 ## <a name="get_node">Get Node</a>
+
+The following examples only return **one node** (or an error), which is the closest node to the query.
+
 ### By Open Street Map ID
 
 **Request**
@@ -37,6 +40,8 @@ Request:
 
     GET http://webservice/get/node?geohash=c3rpz5z9bft
 
+Note that in the Request and the Response, the geohash of the node is not the same (1 character difference).
+
 Response (200):
 
     {
@@ -71,7 +76,9 @@ Response (200):
 
 ## <a name="post_traffic">Post Traffic</a>
 
-"Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field _(NOTE: If you do this, encode the JSON object in a string, `value` does not accept a nested object)_ while another developer could store an integer of the count of cars in the past hour in the `value` field.
+"Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field _(**NOTE:** If you do this, encode the JSON object in a string, `value` does not accept a nested object)_ while another developer could store an integer of the count of cars in the past hour in the `value` field.
+
+**NOTE:** `key` may contain any ASCII character with the exception of `~`.
 
 **Request:**
 
