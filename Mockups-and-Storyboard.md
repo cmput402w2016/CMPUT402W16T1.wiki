@@ -69,8 +69,6 @@ Response (200):
       "lon": -114.5106419
     }
 
-## <a name="get_traffic">Get Traffic</a>
-
 ## <a name="post_traffic">Post Traffic</a>
 
 "Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field, while another developer could store an integer of the count of cars in the past hour in the `value` field.
@@ -125,3 +123,49 @@ Response (201):
     }
 
 `CARS_PER_HOUR_NORTH` is the key the developer specified, `1457115152` is the [epoch timestamp](http://www.epochconverter.com/) of when the count was taken place, and `25` is the average number of cars over the past hour.
+
+## <a name="get_traffic">Get Traffic</a>
+To retrieve the traffic information that is entered in to database, one can retrieve the information or perform statistical analysis on the data.
+
+### Retrieve the closest N traffic incidents by key and location
+
+**Request:**
+
+    GET http://webservice/get/traffic?lat=<LATITUDE>&lon=<LONGITUDE>&num=<NUMBER OF INCIDENTS>&from=<FROM TIMESTAMP>&to=<TO TIMESTAMP>&key=<TRAFFIC KEY>
+
+The `key`, `from` and `to` parameters are optional. If `key` is not specified, it will return all matches.
+
+If `from` and `to` are not specified, the most recent results will be returned.
+
+**Sample:**
+
+Request:
+
+    GET http://webservice/get/traffic?lat=53.4144694&lon=-113.2562603&num=1&from=1457400000&to=1457390000&key=TRAFFIC_FLOW*
+
+Response (200):
+
+    {
+      "from": 1457400000,
+      "to": 1457390000,
+      "location": {
+          "lon": -113.2562603,
+          "lat": 53.4144694
+        },
+      "results": [
+        "CARS_PER_HOUR_NORTH" : [
+          {
+            "from": {
+              "lon": -113.256250743860221,
+              "lat": 53.526767659077677
+            }
+            "to": {
+              "lon": -113.256260383048868,
+              "lat": 53.526964382345142
+            },
+            "time": 1457392345,
+            "value": 25
+          }
+        ]
+      ]
+    }
