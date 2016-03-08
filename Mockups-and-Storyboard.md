@@ -71,7 +71,7 @@ Response (200):
 
 ## <a name="post_traffic">Post Traffic</a>
 
-"Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field, while another developer could store an integer of the count of cars in the past hour in the `value` field.
+"Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field _(NOTE: If you do this, encode the JSON object in a string, `value` does not accept a nested object)_ while another developer could store an integer of the count of cars in the past hour in the `value` field.
 
 **Request:**
 
