@@ -11,6 +11,9 @@ __NOTOC__
 == Application ==
 {|
 |-
+!align="left" | Epoch Timestamp
+| Also known as POSIX timestamp or [https://en.wikipedia.org/wiki/Unix_time Unix time].
+|-
 !align="left" | Geohash
 | A technical method to store a location with increasing precision as the length of the string increases.<br>
 More information can be found via. the [https://en.wikipedia.org/wiki/Geohash Wikipedia article on Geohash].
