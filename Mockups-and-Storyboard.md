@@ -3,7 +3,7 @@ The API is planned to be accessible as a [RESTful](https://en.wikipedia.org/wiki
 # Sample REST API Calls
 ## <a name="get_node">Get Node</a>
 
-The following examples only return **one node** (or an error), which is the closest node to the query.
+The following examples only return **one node** (or an error), which is the "closest" node to the query.
 
 ### By Open Street Map ID
 
@@ -78,7 +78,9 @@ Response (200):
 
 "Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field _(**NOTE:** If you do this, encode the JSON object in a string, `value` does not accept a nested object)_ while another developer could store an integer of the count of cars in the past hour in the `value` field.
 
-**NOTE:** `key` may contain any ASCII character with the exception of `~`.
+**NOTE:** `key` may contain any ASCII character with the exception of `~`
+
+
 
 **Request:**
 
@@ -93,10 +95,11 @@ Response (200):
           "lat": <TO LATITUDE>
         },
         "key": <TRAFFIC KEY>,
+        "time": <TIMESTAMP>,
         "value" : <TRAFFIC VALUE>
       }
 
-The `from` and `to` can be a longitude & latitude pair, a Geohash string, or an OSM id.
+The `from` and `to` are a longitude and latitude pair. They should be specified as close as possible to Nodes represented by Nodes gathered from OSM, as the closest nodes matching the request will be used.
 
 **Sample:**
 
@@ -117,7 +120,7 @@ Request:
         "value": 25
       }
 
-Once again, `TRAFFIC KEY` and `TRAFFIC VALUE` can be whatever the developer specifies. In this case, the developer wanted to specify the flow of traffic in the north direction (# of Cars per Hour) and when the measurement was taken place.
+`TRAFFIC KEY` and `TRAFFIC VALUE` can be whatever the developer specifies. In this case, the developer wanted to specify the flow of traffic in the north direction (# of Cars per Hour) and when the measurement was taken place.
 
 Response (201):
 
@@ -138,29 +141,29 @@ To retrieve the traffic information that is entered in to database, one can retr
 
 **Request:**
 
-    GET http://webservice/get/traffic?lat=<LATITUDE>&lon=<LONGITUDE>&num=<NUMBER OF INCIDENTS>&from=<FROM TIMESTAMP>&to=<TO TIMESTAMP>&key=<TRAFFIC KEY>
+    GET http://webservice/get/traffic?lat=<LATITUDE>&lon=<LONGITUDE>&num=<NUMBER OF INCIDENTS>&since=<SINCE TIMESTAMP>&until=<UNTIL TIMESTAMP>&key=<TRAFFIC KEY>
 
-The `key`, `from` and `to` parameters are optional. If `key` is not specified, it will return all matches.
+The `key`, `since` and `until` parameters are optional. If `key` is not specified, it will return all matches. If `since` is not specified, the most recent results will be returned.
 
-If `from` and `to` are not specified, the most recent results will be returned.
+`since` and `until` should be specified as Epoch timestamps, using the UTC timezone.
 
 **Sample:**
 
 Request:
 
-    GET http://webservice/get/traffic?lat=53.4144694&lon=-113.2562603&num=1&from=1457400000&to=1457390000&key=TRAFFIC_FLOW*
+    GET http://webservice/get/traffic?lat=53.4144694&lon=-113.2562603&num=1&from=1457400000&to=1457390000&key=CARS_PER_HOUR
 
 Response (200):
 
     {
-      "from": 1457400000,
-      "to": 1457390000,
+      "since": 1457400000,
+      "until": 1457390000,
       "location": {
           "lon": -113.2562603,
           "lat": 53.4144694
         },
       "results": [
-        "CARS_PER_HOUR_NORTH" : [
+        "CARS_PER_HOUR" : [
           {
             "from": {
               "lon": -113.256250743860221,
@@ -172,6 +175,18 @@ Response (200):
             },
             "time": 1457392345,
             "value": 25
+          },
+          {
+            "from": {
+              "lon": -113.256260383048868,
+              "lat": 53.526964382345142
+            }
+            "to": {
+              "lon": -113.256250743860221,
+              "lat": 53.526767659077677
+            },
+            "time": 1457392345,
+            "value": 12
           }
         ]
       ]
