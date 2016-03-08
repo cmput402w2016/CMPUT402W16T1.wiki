@@ -10,14 +10,11 @@
   * K: osm_id
     * V: `osm_id`
 
-## way
-* Row Key: `osm_id`
-* Column Family: nd
-  * K: `indicies`
-    * V: `geohash`
-* Column Family: tag
-  * K: `key`
-    * V: `val`
+## segment
+* Row Key: `geohash`
+* Column Family: node
+  * K: `geohash`
+    * V: `osm_id`
 
 ## traffic
 * Row Key: `geohash`_`geohash` (A to B between different nodes. Same node will use the same geohash twice)
