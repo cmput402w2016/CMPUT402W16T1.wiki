@@ -21,6 +21,9 @@ More information can be found via. the [https://en.wikipedia.org/wiki/Geohash Wi
 !align="left" | Node
 | A specific point on earth with attributes including, but not limited to, its location (latitude and longitude). It is essentially the same as the [http://wiki.openstreetmap.org/wiki/Node OSM Definition of 'Node']
 |-
+!align="left" | Segment
+| A connection of a way, two nodes that are connected. Traffic data and incidents are stored per segment.
+|-
 !align="left" | Sensor
 | A device that measures traffic data and transmits it to our service
 |-
