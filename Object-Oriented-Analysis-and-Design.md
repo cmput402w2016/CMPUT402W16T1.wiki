@@ -19,7 +19,7 @@
 ## traffic
 * Row Key: `geohash`_`geohash` (A to B between different nodes. Same node will use the same geohash twice)
 * Column Family: data
-  * K: `key`_`datetime`
+  * K: `key`~`datetime`
     * V: `val` (Integer)
 
 Keys can include:
