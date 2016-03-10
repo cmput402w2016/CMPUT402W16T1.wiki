@@ -191,3 +191,11 @@ Response (200):
         ]
       ]
     }
+
+## Errors
+If the api is not followed correctly when queried, a error response json object will be returned in the following form:
+```
+{
+  "msg": "Reason for error"
+}
+```
