@@ -9,13 +9,13 @@ The following examples only return **one node** (or an error), which is the "clo
 
 **Request**
 
-    GET http://webservice/get/node?id=<OSM NODE ID>
+    GET http://webservice/node?id=<OSM NODE ID>
 
 **Sample**
 
 Request:
 
-    GET http://webservice/get/node?id=30118710
+    GET http://webservice/node?id=30118710
 
 Response (200):
 
@@ -30,7 +30,7 @@ Response (200):
 
 **Request:**
 
-    GET http://webservice/get/node?geohash=<GEOHASH>
+    GET http://webservice/node?geohash=<GEOHASH>
 
 The Geohash is passed in as a GET parameter.
 
@@ -38,7 +38,7 @@ The Geohash is passed in as a GET parameter.
 
 Request:
 
-    GET http://webservice/get/node?geohash=c3rpz5z9bft
+    GET http://webservice/node?geohash=c3rpz5z9bft
 
 Note that in the Request and the Response, the geohash of the node is not the same (1 character difference).
 
@@ -55,7 +55,7 @@ Response (200):
 
 **Request:**
 
-      GET http://webservice/get/node?lat=<LATITUDE>&lon=<LONGITUDE>
+      GET http://webservice/node?lat=<LATITUDE>&lon=<LONGITUDE>
 
 The latitude and longitude are passed in as GET parameters.
 
@@ -63,7 +63,7 @@ The latitude and longitude are passed in as GET parameters.
 
 Request:
 
-    http://webservice/get/node?lat=53.700978&lon=-114.510642
+    http://webservice/node?lat=53.700978&lon=-114.510642
 
 Response (200):
 
@@ -84,7 +84,7 @@ Response (200):
 
 **Request:**
 
-    POST http://webservice/post/traffic
+    POST http://webservice/traffic
       {
         "from": {
           "lon": <FROM LONGITUDE>,
@@ -105,7 +105,7 @@ The `from` and `to` are a longitude and latitude pair. They should be specified 
 
 Request:
 
-    POST http://webservice/post/traffic
+    POST http://webservice/traffic
       {
         "from": {
           "lon": -113.256250743860221,
@@ -141,7 +141,7 @@ To retrieve the traffic information that is entered in to database, one can retr
 
 **Request:**
 
-    GET http://webservice/get/traffic?lat=<LATITUDE>&lon=<LONGITUDE>&num=<NUMBER OF INCIDENTS>&since=<SINCE TIMESTAMP>&until=<UNTIL TIMESTAMP>&key=<TRAFFIC KEY>
+    GET http://webservice/traffic?lat=<LATITUDE>&lon=<LONGITUDE>&num=<NUMBER OF INCIDENTS>&since=<SINCE TIMESTAMP>&until=<UNTIL TIMESTAMP>&key=<TRAFFIC KEY>
 
 The `key`, `since` and `until` parameters are optional. If `key` is not specified, it will return all matches. If `since` is not specified, the most recent results will be returned.
 
@@ -151,7 +151,7 @@ The `key`, `since` and `until` parameters are optional. If `key` is not specifie
 
 Request:
 
-    GET http://webservice/get/traffic?lat=53.4144694&lon=-113.2562603&num=1&from=1457400000&to=1457390000&key=CARS_PER_HOUR
+    GET http://webservice/traffic?lat=53.4144694&lon=-113.2562603&num=1&from=1457400000&to=1457390000&key=CARS_PER_HOUR
 
 Response (200):
 
