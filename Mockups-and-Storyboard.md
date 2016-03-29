@@ -23,7 +23,8 @@ Response (200):
       "geohash": "c3xd4jccywz9",
       "osm_id": 30118710,
       "lat": 53.8209846,
-      "lon": -113.1125421
+      "lon": -113.1125421,
+      "tags": {}
     }
 
 ### By [Geohash](https://en.wikipedia.org/wiki/Geohash)
@@ -48,7 +49,8 @@ Response (200):
       "geohash": "c3rpz5z9bftn",
       "osm_id": 277612964,
       "lat": 53.4144694,
-      "lon": -113.5882937
+      "lon": -113.5882937,
+      "tags": {}
     }
 
 ### By Latitude & Longitude
@@ -71,7 +73,8 @@ Response (200):
       "geohash": "c3w96pzyueue",
       "osm_id": 353617442,
       "lat": 53.7009781,
-      "lon": -114.5106419
+      "lon": -114.5106419,
+      "tags": {}
     }
 
 ## <a name="post_traffic">Post Traffic</a>
@@ -83,6 +86,17 @@ Response (200):
 
 
 **Request:**
+
+    POST http://webservice/traffic
+      {
+        "from": <GEOHASH>,
+        "to": <GEOHASH>,
+        "key": <TRAFFIC KEY>,
+        "time": <TIMESTAMP>,
+        "value" : <TRAFFIC VALUE>
+      }
+
+or
 
     POST http://webservice/traffic
       {
@@ -99,7 +113,7 @@ Response (200):
         "value" : <TRAFFIC VALUE>
       }
 
-The `from` and `to` are a longitude and latitude pair. They should be specified as close as possible to Nodes represented by Nodes gathered from OSM, as the segment that closet matches the request will be used.
+The `from` and `to` are a longitude and latitude pair. They should be specified as close as possible to Nodes represented by Nodes gathered from OSM, as the segment that closest matches the request will be used. Both geohash and lat/lon will be supported.
 
 **Sample:**
 
@@ -125,14 +139,20 @@ Request:
 Response (201):
 
     {
-      "from": [[[TODO: Find Key]]],
-      "to": [[[TODO: Find Key]]]],
+      "from": "c3x2wb3240f2",
+      "to": "c3x2wb331v79",
       "key": "CARS_PER_HOUR_NORTH",
       "time": 1457115152,
       "value": 25
     }
 
 `CARS_PER_HOUR_NORTH` is the key the developer specified, `1457115152` is the [epoch timestamp](http://www.epochconverter.com/) of when the count was taken place, and `25` is the average number of cars over the past hour.
+
+**NOTE**: The from and to may not exactly match the provided from and to. The rest api will:
+
+1. Find the closest node to the 'from' coordinate
+2. Get the neighboring nodes that connect to the 'from' coordinate
+3. Get the neighboring node that is closest to the 'to' coordinate
 
 ## <a name="get_traffic">Get Traffic</a>
 To retrieve the traffic information that is entered in to database, one can retrieve the information or perform statistical analysis on the data.
