@@ -77,6 +77,56 @@ Response (200):
       "tags": {}
     }
 
+## <a name="get_segment">Get Segment</a>
+
+"Segment" is the nodes that are connected together. This is another representation of OpenStreetMap's way data. The segment api will accept a get request with a geohash parameter and return the connected nodes, along with the tag information associated to the connected node.
+
+### By GeoHash
+
+**Sample:**
+
+Request
+
+    GET http://webservice/segment?geohash=c3qt1yrw07gh
+
+Response (200)
+
+    {  
+       "c3qt4n2p4tsp":{  
+          "id":"31911027",
+          "surface":"unpaved",
+          "highway":"tertiary",
+          "source":"Geobase_Import_2009",
+          "geobase:acquisitionTechnique":"GPS",
+          "name":"Township Road 461",
+          "is_in":"Wetaskiwin No. 10, County of,Alberta",
+          "attribution":"GeoBase®",
+          "lanes":"2"
+       },
+       "c3qt4n2pg365":{  
+          "id":"31911027",
+          "surface":"unpaved",
+          "highway":"tertiary",
+          "source":"Geobase_Import_2009",
+          "geobase:acquisitionTechnique":"GPS",
+          "name":"Township Road 461",
+          "is_in":"Wetaskiwin No. 10, County of,Alberta",
+          "attribution":"GeoBase®",
+          "lanes":"2"
+       },
+       "c3qt1yryqqcx":{  
+          "id":"31911027",
+          "surface":"unpaved",
+          "highway":"tertiary",
+          "source":"Geobase_Import_2009",
+          "geobase:acquisitionTechnique":"GPS",
+          "name":"Township Road 461",
+          "is_in":"Wetaskiwin No. 10, County of,Alberta",
+          "attribution":"GeoBase®",
+          "lanes":"2"
+       }
+    }
+
 ## <a name="post_traffic">Post Traffic</a>
 
 "Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field _(**NOTE:** If you do this, encode the JSON object in a string, `value` does not accept a nested object)_ while another developer could store an integer of the count of cars in the past hour in the `value` field.
