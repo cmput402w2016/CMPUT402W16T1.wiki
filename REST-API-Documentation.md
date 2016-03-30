@@ -17,18 +17,18 @@ The Geohash is passed in as a GET parameter.
 
 Request:
 
-    GET http://webservice/node?geohash=c3rpz5z9bft
+    GET http://webservice/node?geohash=c3w81cdw3f9
 
 Note that in the Request and the Response, the geohash of the node is not the same (1 character difference).
 
 Response (200):
 
     {
-      "geohash": "c3rpz5z9bftn",
-      "osm_id": 277612964,
-      "lat": 53.4144694,
-      "lon": -113.5882937,
-      "tags": {}
+      "geohash":"c3w81cdw3f9w",
+      "lat":53.446827130392194,
+      "lon":-114.5289601944387,
+      "osm_id":4009886936,
+      "tags":{"power":"\"tower\""}
     }
 
 ### By Latitude & Longitude
@@ -48,11 +48,11 @@ Request:
 Response (200):
 
     {
-      "geohash": "c3w96pzyueue",
-      "osm_id": 353617442,
-      "lat": 53.7009781,
-      "lon": -114.5106419,
-      "tags": {}
+      "geohash":"c3w96pzyueus",
+      "lat":53.700978169217706,
+      "lon":-114.51064204797149,
+      "osm_id":353617442,
+      "tags":{}
     }
 
 ### By Open Street Map ID
