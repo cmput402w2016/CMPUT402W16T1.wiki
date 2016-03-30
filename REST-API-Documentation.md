@@ -5,28 +5,6 @@ The API is planned to be accessible as a [RESTful](https://en.wikipedia.org/wiki
 
 The following examples only return **one node** (or an error), which is the "closest" node to the query.
 
-### By Open Street Map ID
-
-**Request**
-
-    GET http://webservice/node?id=<OSM NODE ID>
-
-**Sample**
-
-Request:
-
-    GET http://webservice/node?id=30118710
-
-Response (200):
-
-    {
-      "geohash": "c3xd4jccywz9",
-      "osm_id": 30118710,
-      "lat": 53.8209846,
-      "lon": -113.1125421,
-      "tags": {}
-    }
-
 ### By [Geohash](https://en.wikipedia.org/wiki/Geohash)
 
 **Request:**
@@ -77,6 +55,33 @@ Response (200):
       "tags": {}
     }
 
+### By Open Street Map ID
+
+This method is the slowest method and should not be used to query.
+If lookups need to be made by the OSM ID, the official Open Street Map interface should be used.
+
+    Example: http://www.openstreetmap.org/node/2791725287
+
+**Request**
+
+    GET http://webservice/node?id=<OSM NODE ID>
+
+**Sample**
+
+Request:
+
+    GET http://webservice/node?id=30118710
+
+Response (200):
+
+    {
+      "geohash": "c3xd4jccywz9",
+      "osm_id": 30118710,
+      "lat": 53.8209846,
+      "lon": -113.1125421,
+      "tags": {}
+    }
+
 ## <a name="get_segment">Get Segment</a>
 
 "Segment" is the nodes that are connected together. This is another representation of OpenStreetMap's way data. The segment api will accept a get request with a geohash parameter and return the connected nodes, along with the tag information associated to the connected node.
@@ -84,6 +89,10 @@ Response (200):
 **Segment API will return the empty JSON object if the geohash does not match any row. No fuzzy searches results are provided.**
 
 ### By GeoHash
+
+**Request**
+
+    GET http://webservice/segment?geohash=<GEOHASH>
 
 **Sample:**
 
@@ -95,7 +104,7 @@ Response (200)
 
     {  
        "c3qt4n2p4tsp":{  
-          "id":"31911027",
+          "id":"31911027", // This is the Way ID, everything else is an Way Tag
           "surface":"unpaved",
           "highway":"tertiary",
           "source":"Geobase_Import_2009",
