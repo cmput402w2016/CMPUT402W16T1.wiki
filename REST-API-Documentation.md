@@ -57,7 +57,7 @@ Response (200):
 
 ### By Open Street Map ID
 
-This method is the slowest method and should not be used to query.
+__This method is the slowest method and should not be used to query. Implemented for development purposes only.__
 If lookups need to be made by the OSM ID, the official Open Street Map interface should be used.
 
     Example: http://www.openstreetmap.org/node/2791725287
@@ -274,7 +274,7 @@ Response (200):
     }
 
 ## Errors
-If the api is not followed correctly when queried, a error response json object will be returned in the following form:
+If the api is not followed correctly when queried, an error response json object will be returned in the following form:
 ```
 {
   "error": "Reason for error"
