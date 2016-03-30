@@ -185,7 +185,7 @@ Request:
         "from": {
           "lon": -113.256250743860221,
           "lat": 53.526767659077677
-        }
+        },
         "to": {
           "lon": -113.256260383048868,
           "lat": 53.526964382345142
@@ -200,11 +200,11 @@ Request:
 Response (201):
 
     {
-      "from": "c3x2wb3240f2",
-      "to": "c3x2wb331v79",
-      "key": "CARS_PER_HOUR_NORTH",
-      "timestamp": 1457115152,
-      "value": 25.0
+      "from":"c3x2wb3240dw",
+      "to":"c3x2wb331v77",
+      "timestamp":1457115152,
+      "key":"CARS_PER_HOUR_NORTH",
+      "value":25.0
     }
 
 `CARS_PER_HOUR_NORTH` is the key the developer specified, `1457115152` is the [epoch timestamp](http://www.epochconverter.com/) of when the count was taken place, and `25` is the average number of cars over the past hour.
