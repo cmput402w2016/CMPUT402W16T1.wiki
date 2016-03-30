@@ -75,11 +75,11 @@ Request:
 Response (200):
 
     {
-      "geohash": "c3xd4jccywz9",
-      "osm_id": 30118710,
-      "lat": 53.8209846,
-      "lon": -113.1125421,
-      "tags": {}
+      "geohash":"c3xd4jccywxw",
+      "lat":53.82098455913365,
+      "lon":-113.11254194006324,
+      "osm_id":30118710,
+      "tags":{}
     }
 
 ## <a name="get_segment">Get Segment</a>
