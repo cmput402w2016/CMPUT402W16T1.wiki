@@ -144,7 +144,7 @@ Response (200)
         "from": <GEOHASH>,
         "to": <GEOHASH>,
         "key": <TRAFFIC KEY>,
-        "time": <TIMESTAMP>,
+        "timestamp": <TIMESTAMP>,
         "value" : <TRAFFIC VALUE>
       }
 
@@ -161,7 +161,7 @@ or
           "lat": <TO LATITUDE>
         },
         "key": <TRAFFIC KEY>,
-        "time": <TIMESTAMP>,
+        "timestamp": <TIMESTAMP>,
         "value" : <TRAFFIC VALUE>
       }
 
@@ -182,7 +182,7 @@ Request:
           "lat": 53.526964382345142
         },
         "key": "CARS_PER_HOUR_NORTH",
-        "time": 1457115152,
+        "timestamp": 1457115152,
         "value": 25
       }
 
@@ -194,7 +194,7 @@ Response (201):
       "from": "c3x2wb3240f2",
       "to": "c3x2wb331v79",
       "key": "CARS_PER_HOUR_NORTH",
-      "time": 1457115152,
+      "timestamp": 1457115152,
       "value": 25.0
     }
 
@@ -245,7 +245,7 @@ Response (200):
               "lon": -113.256260383048868,
               "lat": 53.526964382345142
             },
-            "time": 1457392345,
+            "timestamp": 1457392345,
             "value": 25
           },
           {
@@ -257,7 +257,7 @@ Response (200):
               "lon": -113.256250743860221,
               "lat": 53.526767659077677
             },
-            "time": 1457392345,
+            "timestamp": 1457392345,
             "value": 12
           }
         ]
