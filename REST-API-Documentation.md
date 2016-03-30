@@ -211,9 +211,9 @@ Response (201):
 
 **NOTE**: The from and to may not exactly match the provided from and to. The rest api will:
 
-1. Find the closest node to the 'from' coordinate
-2. Get the neighboring nodes that connects to the 'from' coordinate
-3. Get the neighboring node that is closest to the 'to' coordinate
+1. Find the closest node to the given 'from' coordinate
+2. Get the neighboring nodes that connects to the 'from' node
+3. Set the 'to' to be the closest neighbor from the above list of nodes with respect to the given 'to' coordinate
 
 ## <a name="get_traffic">Get Traffic</a>
 To retrieve the traffic information that is entered in to database, one can retrieve the information or perform statistical analysis on the data.
