@@ -131,7 +131,7 @@ Response (200)
 
 ## <a name="post_traffic">Post Traffic</a>
 
-"Traffic" covers both incident data and traffic data. One developer could store a JSON object of an incident in the `value` field _(**NOTE:** If you do this, encode the JSON object in a string, `value` does not accept a nested object)_ while another developer could store an integer of the count of cars in the past hour in the `value` field.
+"Traffic" covers both incident data and traffic data. Value is any valid Java Double.
 
 **NOTE:** `key` may contain any ASCII character with the exception of `~`
 
@@ -195,7 +195,7 @@ Response (201):
       "to": "c3x2wb331v79",
       "key": "CARS_PER_HOUR_NORTH",
       "time": 1457115152,
-      "value": 25
+      "value": 25.0
     }
 
 `CARS_PER_HOUR_NORTH` is the key the developer specified, `1457115152` is the [epoch timestamp](http://www.epochconverter.com/) of when the count was taken place, and `25` is the average number of cars over the past hour.
