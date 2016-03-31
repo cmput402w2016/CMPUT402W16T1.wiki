@@ -136,6 +136,38 @@ Response (200)
        }
     }
 
+### By Lat and Lon
+
+**Request**
+
+    GET http://webservice/segment?lat=<lat>&lon=<lon>
+
+**Sample:**
+
+Request
+
+    GET http://webservice/segment?lat=53.5226906&lon=-113.4945324
+
+Response (200)
+
+    {
+      "c3x23r7gkfzr":{
+        "id":"25347318",
+        "highway":"residential",
+        "name":"Tommy Banks Way NW"
+      },
+      "c3x23r75k5h4":{
+        "id":"339468159",
+        "highway":"footway"
+      },
+      "c3x23xrxuyyg":{
+        "id":"25355114",
+        "created_by":"Potlatch 0.9c",
+        "highway":"residential",
+        "name":"87 Avenue NW"
+      }
+    }
+
 ## <a name="post_traffic">Post Traffic</a>
 
 "Traffic" covers both incident data and traffic data. Value is any valid Java Double.
