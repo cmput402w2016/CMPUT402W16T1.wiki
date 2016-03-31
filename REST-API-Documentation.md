@@ -84,9 +84,7 @@ Response (200):
 
 ## <a name="get_segment">Get Segment</a>
 
-"Segment" is the nodes that are connected together. This is another representation of OpenStreetMap's way data. The segment api will accept a get request with a geohash parameter and return the connected nodes, along with the tag information associated to the connected node.
-
-**Segment API will return the empty JSON object if the geohash does not match any row. No fuzzy searches results are provided.**
+"Segment" is the nodes that are connected together. This is another representation of OpenStreetMap's way data. The segment api will accept a get request with a geohash parameter and return the connected nodes, along with the tag information associated to the connected node. Applies the same fuzzy logic as get node.
 
 ### By GeoHash
 
