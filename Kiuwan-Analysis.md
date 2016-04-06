@@ -4,7 +4,14 @@
 * [Software Analytics Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/master/wiki_static/Project_Part_2_Software_Analytics_Report.pdf)
 * [Action Plan Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/master/wiki_static/Project_Part_2_Action_Plan_Report.pdf)
 
-## Analysis
+# Project Part 2
+
+## Kiuwan Generated PDF Files
+
+* [Software Analytics Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/raw/master/wiki_static/Project%20Part%203%20Analysis.pdf)
+* [Action Plan Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/master/wiki_static/Project%20Part%203%20Action%20Plan.pdf)
+
+# Analysis
 
 Although Kiuwan did not report code duplication in the software analysis report, we know much of the code in our project is duplicated. Currently, we have our three main functionalities separated into three separate java projects (osmimporter, webapp, simulator). We have traffic data classes that are rewritten in each of these separate projects. We plan to consolidate all of these projects into one main project where the shared classes are used among the three different applications.
 
