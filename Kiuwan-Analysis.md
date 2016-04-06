@@ -4,7 +4,7 @@
 * [Software Analytics Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/master/wiki_static/Project_Part_2_Software_Analytics_Report.pdf)
 * [Action Plan Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/master/wiki_static/Project_Part_2_Action_Plan_Report.pdf)
 
-# Project Part 2
+# Project Part 3
 
 ## Kiuwan Generated PDF Files
 
