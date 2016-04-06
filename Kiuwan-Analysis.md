@@ -8,8 +8,8 @@
 
 ## Kiuwan Generated PDF Files
 
-* [Software Analytics Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/raw/master/wiki_static/Project%20Part%203%20Analysis.pdf)
-* [Action Plan Report](https://raw.githubusercontent.com/cmput402w2016/CMPUT402W16T1/master/wiki_static/Project%20Part%203%20Action%20Plan.pdf)
+* [Software Analytics Report](https://github.com/cmput402w2016/CMPUT402W16T1/raw/master/wiki_static/Project%20Part%203%20Analysis.pdf)
+* [Action Plan Report](https://github.com/cmput402w2016/CMPUT402W16T1/raw/master/wiki_static/Project%20Part%203%20Action%20Plan.pdf)
 
 # Analysis
 
